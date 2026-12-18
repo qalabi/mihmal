@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تواصل — مِحمل · Contact — Mihmal</title>
+<meta name="description" content="جهّز طلب عرض سعر أو استفسار عن قطعة.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="contact">
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html" aria-label="Mihmal">
+      <img src="assets/logo.svg" alt="" width="34" height="34">
+      <span class="brand-txt"><b>مِحمل</b><i>MIHMAL</i></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html"><span class="i-ar ">الرئيسية</span><span class="i-en ">Home</span></a><a href="catalog.html?cat=bearing"><span class="i-ar ">البيللي</span><span class="i-en ">Bearings</span></a><a href="catalog.html?cat=belt"><span class="i-ar ">السيور</span><span class="i-en ">Belts</span></a><a href="shipping.html"><span class="i-ar ">الشحن</span><span class="i-en ">Shipping</span></a><a href="returns.html"><span class="i-ar ">الإرجاع</span><span class="i-en ">Returns</span></a><a href="about.html"><span class="i-ar ">من نحن</span><span class="i-en ">About</span></a>
+    </nav>
+    <div class="head-tools">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Language">EN</button>
+      <a class="cart-btn" href="cart.html"><svg class="cart-ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L20 8H6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="19.5" r="1.4" fill="currentColor"/><circle cx="17" cy="19.5" r="1.4" fill="currentColor"/></svg> <span class="i-ar ">السلة</span><span class="i-en ">Cart</span> <span class="cart-count" id="cartCount">0</span></a>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="wrap prose">
+  <h1><span class="i-ar ">تواصل</span><span class="i-en ">Contact</span></h1>
+  <p><span class="i-ar ">قنوات التواصل المباشر هتتفتح مع تشغيل الدفع. لحد ساعتها، جهّز طلبك هنا: اكتب أرقام القطع والكميات وبلد التوصيل، وهيطلعلك ملخص جاهز تنسخه وتحتفظ بيه.</span><span class="i-en ">Direct contact channels open together with payments. Until then, prepare your request here: write the part numbers, quantities and destination country, and you'll get a ready summary to copy and keep.</span></p>
+  <form id="quoteForm" class="order-form">
+    <div class="two">
+      <label><span class="i-ar ">الاسم</span><span class="i-en ">Name</span><input name="name"></label>
+      <label><span class="i-ar ">الإيميل</span><span class="i-en ">Email</span><input name="email" type="email"></label>
+    </div>
+    <label><span class="i-ar ">البلد</span><span class="i-en ">Country</span><input name="country"></label>
+    <label><span class="i-ar ">أرقام القطع والكميات</span><span class="i-en ">Part numbers and quantities</span><textarea name="parts" rows="4" placeholder="مثال: 6205-2RSH × 4، B60 × 2" data-ph-ar="مثال: 6205-2RSH × 4، B60 × 2" data-ph-en="e.g. 6205-2RSH × 4, B60 × 2"></textarea></label>
+    <label><span class="i-ar ">تفاصيل إضافية</span><span class="i-en ">Anything else</span><textarea name="notes" rows="3"></textarea></label>
+    <button class="btn" type="submit"><span class="i-ar ">جهّز الطلب</span><span class="i-en ">Prepare request</span></button>
+  </form>
+  <div class="quote-out" id="contactOut" hidden>
+    <h3><span class="i-ar ">طلبك جاهز</span><span class="i-en ">Your request is ready</span></h3>
+    <textarea id="contactText" rows="9" readonly></textarea>
+    <button class="btn btn-sm" id="contactCopy" type="button"><span class="i-ar ">انسخ</span><span class="i-en ">Copy</span></button>
+    <span class="tiny" id="contactMsg"></span>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img src="assets/logo.svg" alt="" width="28" height="28">
+      <div>
+        <b><span class="i-ar ">مِحمل</span><span class="i-en ">MIHMAL</span></b>
+        <p><span class="i-ar ">بيللي وسيور بأرقام قطع أصلية، تُشحن من مخازن أوروبا إلى أي مكان في العالم.</span><span class="i-en ">Bearings and belts with genuine part numbers, shipped from European warehouses worldwide.</span></p>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div><h4><span class="i-ar ">المتجر</span><span class="i-en ">Shop</span></h4>
+        <a href="catalog.html?cat=bearing"><span class="i-ar ">البيللي</span><span class="i-en ">Bearings</span></a>
+        <a href="catalog.html?cat=belt"><span class="i-ar ">السيور</span><span class="i-en ">Belts</span></a>
+        <a href="catalog.html"><span class="i-ar ">كل المنتجات</span><span class="i-en ">All products</span></a>
+      </div>
+      <div><h4><span class="i-ar ">المساعدة</span><span class="i-en ">Help</span></h4>
+        <a href="shipping.html"><span class="i-ar ">الشحن والجمرك</span><span class="i-en ">Shipping &amp; customs</span></a>
+        <a href="returns.html"><span class="i-ar ">الإرجاع</span><span class="i-en ">Returns</span></a>
+        <a href="contact.html"><span class="i-ar ">تواصل</span><span class="i-en ">Contact</span></a>
+      </div>
+      <div><h4><span class="i-ar ">الشركة</span><span class="i-en ">Company</span></h4>
+        <a href="about.html"><span class="i-ar ">من نحن</span><span class="i-en ">About</span></a>
+        <a href="shipping.html"><span class="i-ar ">الأسعار والعملات</span><span class="i-en ">Prices &amp; currencies</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span><span class="i-ar ">© 2026 مِحمل. كل الحقوق محفوظة.</span><span class="i-en ">© 2026 Mihmal. All rights reserved.</span></span>
+    <span><span class="i-ar ">الأسعار بالدولار وتتحول لعملتك بسعر اليوم.</span><span class="i-en ">Prices are in USD and convert to your currency at today's rate.</span></span>
+  </div>
+</footer>
+<script src="assets/products.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

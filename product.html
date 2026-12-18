@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المنتج — مِحمل · Product — Mihmal</title>
+<meta name="description" content="تفاصيل القطعة، المقاسات، والسعر.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="product">
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html" aria-label="Mihmal">
+      <img src="assets/logo.svg" alt="" width="34" height="34">
+      <span class="brand-txt"><b>مِحمل</b><i>MIHMAL</i></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html"><span class="i-ar ">الرئيسية</span><span class="i-en ">Home</span></a><a href="catalog.html?cat=bearing"><span class="i-ar ">البيللي</span><span class="i-en ">Bearings</span></a><a href="catalog.html?cat=belt"><span class="i-ar ">السيور</span><span class="i-en ">Belts</span></a><a href="shipping.html"><span class="i-ar ">الشحن</span><span class="i-en ">Shipping</span></a><a href="returns.html"><span class="i-ar ">الإرجاع</span><span class="i-en ">Returns</span></a><a href="about.html"><span class="i-ar ">من نحن</span><span class="i-en ">About</span></a>
+    </nav>
+    <div class="head-tools">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Language">EN</button>
+      <a class="cart-btn" href="cart.html"><svg class="cart-ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L20 8H6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="19.5" r="1.4" fill="currentColor"/><circle cx="17" cy="19.5" r="1.4" fill="currentColor"/></svg> <span class="i-ar ">السلة</span><span class="i-en ">Cart</span> <span class="cart-count" id="cartCount">0</span></a>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="wrap product" id="productWrap">
+  <p class="crumbs"><a href="catalog.html"><span class="i-ar ">الكتالوج</span><span class="i-en ">Catalogue</span></a> / <span id="crumbSku"></span></p>
+  <div class="product-grid">
+    <div class="product-img" id="pImg"></div>
+    <div class="product-info">
+      <span class="brandtag" id="pBrand"></span>
+      <h1 id="pSku"></h1>
+      <p class="muted" id="pType"></p>
+      <div class="price-row"><span class="price-lg" id="pPrice"></span><span class="muted" id="pAlt"></span></div>
+      <table class="specs">
+        <tr><th><span class="i-ar ">الماركة</span><span class="i-en ">Brand</span></th><td id="sBrand"></td></tr>
+        <tr><th><span class="i-ar ">رقم القطعة</span><span class="i-en ">Part number</span></th><td id="sSku"></td></tr>
+        <tr><th><span class="i-ar ">النوع</span><span class="i-en ">Type</span></th><td id="sType"></td></tr>
+        <tr><th><span class="i-ar ">المقاسات (مم)</span><span class="i-en ">Dimensions (mm)</span></th><td id="sDims"></td></tr>
+        <tr><th><span class="i-ar ">الحالة</span><span class="i-en ">Condition</span></th><td><span class="i-ar ">جديد — أصلي في علبته</span><span class="i-en ">New — genuine, boxed</span></td></tr>
+        <tr><th><span class="i-ar ">الشحن</span><span class="i-en ">Shipping</span></th><td><span class="i-ar ">من أوروبا. ٣–٧ أيام عمل داخل أوروبا، ٥–١٢ يوم لبقية العالم.</span><span class="i-en ">From Europe. 3–7 business days in Europe, 5–12 elsewhere.</span></td></tr>
+      </table>
+      <div class="buy-row">
+        <div class="qty"><button type="button" class="qminus">−</button><input id="qty" type="number" value="1" min="1" max="99" aria-label="الكمية"><button type="button" class="qplus">+</button></div>
+        <button class="btn" id="addBtn"><span class="i-ar ">أضف للسلة</span><span class="i-en ">Add to cart</span></button>
+        <a class="btn btn-ghost" href="cart.html"><span class="i-ar ">السلة</span><span class="i-en ">Cart</span></a>
+      </div>
+      <p class="note"><span class="i-ar ">المخزون والسعر النهائي مع الشحن بيتأكدوا قبل التحصيل. لو القطعة مش متوفرة أو السعر اتغير، بنبلغك قبل أي دفع.</span><span class="i-en ">Stock and the final price including shipping are confirmed before payment. If the part is unavailable or the price has changed, we tell you before any charge.</span></p>
+      <p class="note"><span class="i-ar ">مش لاقي رقمك؟ ابحث بالمقاس — القطع المكافئة بتتشابه في المقاسات.</span><span class="i-en ">Part number missing? Search by size — equivalents share the same dimensions.</span></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img src="assets/logo.svg" alt="" width="28" height="28">
+      <div>
+        <b><span class="i-ar ">مِحمل</span><span class="i-en ">MIHMAL</span></b>
+        <p><span class="i-ar ">بيللي وسيور بأرقام قطع أصلية، تُشحن من مخازن أوروبا إلى أي مكان في العالم.</span><span class="i-en ">Bearings and belts with genuine part numbers, shipped from European warehouses worldwide.</span></p>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div><h4><span class="i-ar ">المتجر</span><span class="i-en ">Shop</span></h4>
+        <a href="catalog.html?cat=bearing"><span class="i-ar ">البيللي</span><span class="i-en ">Bearings</span></a>
+        <a href="catalog.html?cat=belt"><span class="i-ar ">السيور</span><span class="i-en ">Belts</span></a>
+        <a href="catalog.html"><span class="i-ar ">كل المنتجات</span><span class="i-en ">All products</span></a>
+      </div>
+      <div><h4><span class="i-ar ">المساعدة</span><span class="i-en ">Help</span></h4>
+        <a href="shipping.html"><span class="i-ar ">الشحن والجمرك</span><span class="i-en ">Shipping &amp; customs</span></a>
+        <a href="returns.html"><span class="i-ar ">الإرجاع</span><span class="i-en ">Returns</span></a>
+        <a href="contact.html"><span class="i-ar ">تواصل</span><span class="i-en ">Contact</span></a>
+      </div>
+      <div><h4><span class="i-ar ">الشركة</span><span class="i-en ">Company</span></h4>
+        <a href="about.html"><span class="i-ar ">من نحن</span><span class="i-en ">About</span></a>
+        <a href="shipping.html"><span class="i-ar ">الأسعار والعملات</span><span class="i-en ">Prices &amp; currencies</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span><span class="i-ar ">© 2026 مِحمل. كل الحقوق محفوظة.</span><span class="i-en ">© 2026 Mihmal. All rights reserved.</span></span>
+    <span><span class="i-ar ">الأسعار بالدولار وتتحول لعملتك بسعر اليوم.</span><span class="i-en ">Prices are in USD and convert to your currency at today's rate.</span></span>
+  </div>
+</footer>
+<script src="assets/products.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

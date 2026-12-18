@@ -17,7 +17,7 @@ window.MIHMAL_CONFIG = {
 
   /* Web3Forms access key for the store inbox (dxm9611@gmail.com). When set, every
      completed order is emailed to the store inbox. Get the key from web3forms.com. */
-  web3formsAccessKey: "",
+  web3formsAccessKey: "6182b3bb-33e7-4912-900d-a84c6f36bd73",
 
   /* Shown on the checkout page above the buttons. */
   mode: "sandbox"

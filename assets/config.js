@@ -11,9 +11,13 @@ window.MIHMAL_CONFIG = {
      Leave empty until the store mailbox exists; the confirmation page still shows the reference. */
   storeEmail: "",
 
-  /* Optional POST endpoint that receives the order record as JSON (form service or Worker).
-     Leave empty to keep orders on the buyer's device only. */
+  /* Optional POST endpoint that receives the order record as JSON (Worker or similar).
+     Leave empty when using Web3Forms below. */
   orderWebhookUrl: "",
+
+  /* Web3Forms access key for the store inbox (dxm9611@gmail.com). When set, every
+     completed order is emailed to the store inbox. Get the key from web3forms.com. */
+  web3formsAccessKey: "",
 
   /* Shown on the checkout page above the buttons. */
   mode: "sandbox"

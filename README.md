@@ -40,3 +40,8 @@ PayPal Smart Buttons are wired in `assets/config.js` (the only file to edit):
 Flow: cart -> delivery details -> PayPal -> capture -> `confirmation.html?ref=...`.
 The order record (reference, items, total, PayPal transaction id, payer email) is stored
 on the buyer device and POSTed to `orderWebhookUrl` when one is set.
+
+## Guides
+
+`articles.py` holds 15 bilingual guides; `build.py` renders `articles.html` and one
+`article-<slug>.html` page per guide. Add a dict to `ARTICLES` and rebuild.

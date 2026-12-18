@@ -99,7 +99,9 @@
     var ring = '<circle cx="50" cy="50" r="39" fill="none" stroke="#2b2f36" stroke-width="11"/>' +
                '<circle cx="50" cy="50" r="45.5" fill="none" stroke="' + c + '" stroke-width="3"/>';
     if (k === "ball") {
-      for (i = 0; i < 360; i += 45) {
+      var n = /^63/.test(p.sku) ? 9 : (/^62/.test(p.sku) ? 8 : 7);
+      var step = 360 / n;
+      for (i = 0; i < 360; i += step) {
         g += '<circle cx="' + (50 + 26.5 * Math.cos(i * Math.PI / 180)).toFixed(1) + '" cy="' +
              (50 + 26.5 * Math.sin(i * Math.PI / 180)).toFixed(1) + '" r="5.4" fill="' + c + '"/>';
       }
@@ -419,6 +421,43 @@
     var r = Math.floor(1000 + Math.random() * 9000);
     return "MHM-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + r;
   }
+  function delivery() {
+    var f = document.getElementById("orderForm");
+    if (!f) return {};
+    var g = function (n) { return f.elements[n] ? String(f.elements[n].value || "").trim() : ""; };
+    return { name: g("name"), email: g("email"), country: g("country"), city: g("city"),
+             address: g("address"), zip: g("zip"), phone: g("phone"), notes: g("notes") };
+  }
+  function sendOrder(rec) {
+    var c = cfg();
+    if (c.web3formsAccessKey) {
+      try {
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: c.web3formsAccessKey,
+            subject: "Mihmal order " + rec.ref,
+            from_name: "Mihmal store",
+            replyto: rec.delivery.email || rec.payerEmail || "",
+            reference: rec.ref,
+            total: rec.currency + " " + rec.total,
+            paypal_transaction: rec.paypalOrderId,
+            payer_email: rec.payerEmail,
+            customer: [rec.delivery.name, rec.delivery.email, rec.delivery.phone].filter(Boolean).join(" | "),
+            ship_to: [rec.delivery.address, rec.delivery.city, rec.delivery.zip, rec.delivery.country].filter(Boolean).join(", "),
+            items: rec.items.map(function (i) { return i.sku + " x" + i.qty + " (" + i.name + ")"; }).join("; "),
+            notes: rec.delivery.notes || ""
+          })
+        });
+      } catch (e) {}
+    }
+    if (c.orderWebhookUrl) {
+      try {
+        fetch(c.orderWebhookUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rec) });
+      } catch (e) {}
+    }
+  }
   function recordOrder(details, ref) {
     var rec = {
       ref: ref,
@@ -429,6 +468,7 @@
       paypalStatus: details.status || "",
       payerEmail: (details.payer && details.payer.email_address) || "",
       payerName: (details.payer && details.payer.name && (details.payer.name.given_name || "")) || "",
+      delivery: delivery(),
       items: getCart().map(function (l) {
         var p = find(l.sku);
         return { sku: l.sku, qty: l.qty, price: p ? p.price : 0, name: p ? (lang === "ar" ? p.ar : p.en) : "" };
@@ -439,12 +479,7 @@
       var all = JSON.parse(localStorage.getItem("mihmal_orders") || "[]");
       all.push(rec); localStorage.setItem("mihmal_orders", JSON.stringify(all));
     } catch (e) {}
-    var hook = cfg().orderWebhookUrl;
-    if (hook) {
-      try {
-        fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rec) });
-      } catch (e) {}
-    }
+    sendOrder(rec);
     setCart([]);
     return rec;
   }

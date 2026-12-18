@@ -2,6 +2,7 @@
 import json, math, os, sys
 sys.path.insert(0, "/downloads/mihmal")
 from data import PRODUCTS, FX
+from articles import ARTICLES
 
 OUT = "/downloads/mihmal/site"
 os.makedirs(OUT + "/assets", exist_ok=True)
@@ -42,6 +43,7 @@ NAV = [
     ("index.html", "الرئيسية", "Home"),
     ("catalog.html?cat=bearing", "البيللي", "Bearings"),
     ("catalog.html?cat=belt", "السيور", "Belts"),
+    ("articles.html", "المقالات", "Guides"),
     ("shipping.html", "الشحن", "Shipping"),
     ("returns.html", "الإرجاع", "Returns"),
     ("about.html", "من نحن", "About"),
@@ -96,6 +98,7 @@ FOOT = f'''</main>
       <div><h4>{T("المساعدة","Help")}</h4>
         <a href="shipping.html">{T("الشحن والجمرك","Shipping &amp; customs")}</a>
         <a href="returns.html">{T("الإرجاع","Returns")}</a>
+        <a href="articles.html">{T("مقالات","Guides")}</a>
         <a href="contact.html">{T("تواصل","Contact")}</a>
       </div>
       <div><h4>{T("الشركة","Company")}</h4>
@@ -299,6 +302,7 @@ cartp += f'''
     <div class="sum-row total"><span>{T("الإجمالي","Total")}</span><b id="grandTotal">$0.00</b></div>
     <div class="pay-box">
       <h3>{T("الدفع","Payment")}</h3>
+      <p class="notice">{T("الدفع هيتفتح قريب. الأزرار اللي تحت للتجربة بس ومش بتخصم فلوس. لو محتاج تعرف السعر النهائي مع الشحن دلوقتي، استخدم «جهّز ملخص الطلب».","Payment opens soon. The buttons below are for testing only and take no money. To get the final price with shipping today, use the order summary.")}</p>
       <p class="pay-mode" id="payMode"></p>
       <div id="paypalButtons" class="paypal-slot"></div>
       <p class="tiny" id="payStatus"></p>
@@ -352,6 +356,7 @@ ship += f'''
   <p>{T("المدة بتبدأ من تأكيد المخزون، مش من لحظة الطلب. لو القطعة مش متوفرة بنبلغك بالبديل أو بمدة الانتظار قبل أي دفع.","Lead time starts from stock confirmation, not from the moment you order. If a part is unavailable we tell you the alternative or the wait before any payment.")}</p>
   <h2>{T("التتبع","Tracking")}</h2>
   <p>{T("كل شحنة بتتبعت برقم تتبع على الإيميل اللي كتبته.","Every shipment gets a tracking number sent to the email you provide.")}</p>
+  <p class="notice">{T("الدفع في المتجر هيتفتح قريب. لحد ساعتها الطلبات بتتجهز كملخص، وبنأكد المخزون والسعر النهائي مع الشحن قبل أي تحصيل.","Checkout opens soon. Until then orders are prepared as a summary, and stock and the final price with shipping are confirmed before any charge.")}</p>
   <h2>{T("الجمرك والضرائب","Customs and taxes")}</h2>
   <p>{T("الأسعار لا تشمل الجمرك أو الضرائب المحلية في بلد التوصيل. الرسوم الجمركية على المستلم، وبتُحصّل من شركة الشحن قبل التسليم في أغلب البلدان.","Prices do not include customs duty or local taxes in the destination country. Duties are payable by the recipient and are usually collected by the courier before delivery.")}</p>
   <h2>{T("التغليف","Packaging")}</h2>
@@ -408,6 +413,49 @@ con += FOOT
 open(OUT+"/contact.html","w",encoding="utf-8").write(con)
 
 
+
+# ---------- guides / articles ----------
+arts = head("مقالات عن البيللي والسيور — مِحمل","Bearings and belts guides — Mihmal",
+            "مقالات قصيرة عن اختيار البيللي والسيور وتركيبها وصيانتها.",
+            "Short guides on choosing, fitting and maintaining bearings and belts.","articles")
+cards = ""
+for a in ARTICLES:
+    cards += f'''<a class="art-card" href="article-{a["slug"]}.html">
+  <h3>{T(a["title_ar"], a["title_en"])}</h3>
+  <p>{T(a["desc_ar"], a["desc_en"])}</p>
+  <span class="more">{T("اقرأ","Read")} <span class="i-ar">←</span><span class="i-en">→</span></span>
+</a>'''
+arts += f'''
+<section class="wrap page-head">
+  <h1>{T("مقالات","Guides")}</h1>
+  <p class="muted">{T("١٥ مقال قصير عن البيللي والسيور: المقاسات، التركيب، الصيانة، والأعطال.","15 short guides on bearings and belts: sizes, fitting, maintenance and failures.")}</p>
+</section>
+<section class="wrap"><div class="art-grid">{cards}</div></section>
+'''
+arts += FOOT
+open(OUT+"/articles.html","w",encoding="utf-8").write(arts)
+
+for a in ARTICLES:
+    body_ar = "".join(f'<div class="i-ar">{x}</div>' for x in a["body_ar"])
+    body_en = "".join(f'<div class="i-en">{x}</div>' for x in a["body_en"])
+    others = [x for x in ARTICLES if x["slug"] != a["slug"]][:3]
+    more = "".join(f'<a href="article-{x["slug"]}.html">{T(x["title_ar"], x["title_en"])}</a>' for x in others)
+    page = head(a["title_ar"], a["title_en"], a["desc_ar"], a["desc_en"], "article")
+    page += f'''
+<article class="wrap prose">
+  <p class="crumbs"><a href="articles.html">{T("المقالات","Guides")}</a></p>
+  <h1>{T(a["title_ar"], a["title_en"])}</h1>
+  <div class="art-body">{body_ar}{body_en}</div>
+  <div class="art-more">
+    <h2>{T("مقالات تانية","More guides")}</h2>
+    {more}
+  </div>
+</article>
+'''
+    page += FOOT
+    open(OUT+f"/article-{a['slug']}.html","w",encoding="utf-8").write(page)
+
+
 # ---------- confirmation ----------
 confp = head("تأكيد الطلب — مِحمل","Order confirmation — Mihmal","تفاصيل طلبك ورقمه المرجعي.","Your order details and reference number.","confirm")
 confp += f'''
@@ -429,13 +477,15 @@ nf += FOOT
 open(OUT+"/404.html","w",encoding="utf-8").write(nf)
 
 open(OUT+"/robots.txt","w",encoding="utf-8").write("User-agent: *\nAllow: /\n")
-pages = ["index.html","catalog.html","product.html","cart.html","about.html","shipping.html","returns.html","contact.html"]
+pages = ["index.html","catalog.html","product.html","cart.html","about.html","shipping.html","returns.html","contact.html","articles.html"]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for p in pages:
     sm.append(f"  <url><loc>https://mihmal.pages.dev/{p}</loc></url>")
 from urllib.parse import quote
 for i in items:
     sm.append(f"  <url><loc>https://mihmal.pages.dev/product.html?sku={quote(i['sku'])}</loc></url>")
+for a in ARTICLES:
+    sm.append(f"  <url><loc>https://mihmal.pages.dev/article-{a['slug']}.html</loc></url>")
 sm.append("</urlset>")
 open(OUT+"/sitemap.xml","w",encoding="utf-8").write("\n".join(sm))
 

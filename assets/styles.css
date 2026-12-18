@@ -207,3 +207,10 @@ html[lang="en"] #pSku,html[lang="en"] #sSku,html[lang="en"] #sDims{text-align:le
 .qbox a{width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:700}
 .qbox b{min-width:26px;text-align:center;font-size:13px}
 .qtyline .rm{font-size:12.5px}
+
+/* payment + confirmation */
+.pay-mode{font-size:13px;color:var(--copper);margin:0 0 10px}
+.paypal-slot{min-height:44px;margin:6px 0}
+.order-form .bad{border-color:#c0392b;background:#fdf3f2}
+.confirm-box{margin:18px 0}
+.confirm-box .specs th{width:34%}

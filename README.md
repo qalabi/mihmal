@@ -25,3 +25,18 @@ Static site, no server code. Deployed on Cloudflare Pages (`mihmal.pages.dev`) b
 
 - No analytics, no trackers, no external scripts.
 - Payment is not connected yet: the checkout page prepares an order summary on the visitor device and states that stock and the final price are confirmed before any charge.
+
+## Payment
+
+PayPal Smart Buttons are wired in `assets/config.js` (the only file to edit):
+
+- `paypalClientId` — currently `sb` (public sandbox client id). Replace it with the
+  live REST app Client ID to go live.
+- `paypalCurrency` — USD.
+- `mode` — `sandbox` shows the testing notice on the checkout page; set `live` for production copy.
+- `storeEmail` / `orderWebhookUrl` — where a copy of each order should go once the store
+  mailbox or a form endpoint exists.
+
+Flow: cart -> delivery details -> PayPal -> capture -> `confirmation.html?ref=...`.
+The order record (reference, items, total, PayPal transaction id, payer email) is stored
+on the buyer device and POSTed to `orderWebhookUrl` when one is set.

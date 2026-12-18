@@ -57,14 +57,12 @@
     <div class="sum-row total"><span><span class="i-ar ">الإجمالي</span><span class="i-en ">Total</span></span><b id="grandTotal">$0.00</b></div>
     <div class="pay-box">
       <h3><span class="i-ar ">الدفع</span><span class="i-en ">Payment</span></h3>
-      <p class="muted"><span class="i-ar ">الدفع هيتفتح قريباً. الطلب بيتم تسجيله الآن وبنأكد المخزون قبل أي تحصيل.</span><span class="i-en ">Payments open soon. Orders are recorded now and stock is confirmed before any charge.</span></p>
-      <div class="pay-opts">
-        <label class="pay-opt disabled"><input type="radio" name="pay" disabled> PayPal</label>
-        <label class="pay-opt disabled"><input type="radio" name="pay" disabled> <span class="i-ar ">بطاقة بنكية</span><span class="i-en ">Bank card</span></label>
-      </div>
-      <button class="btn btn-block" id="placeBtn" type="button" disabled><span class="i-ar ">إتمام الطلب</span><span class="i-en ">Place order</span></button>
+      <p class="pay-mode" id="payMode"></p>
+      <div id="paypalButtons" class="paypal-slot"></div>
+      <p class="tiny" id="payStatus"></p>
+      <p class="tiny"><span class="i-ar ">الدفع عبر PayPal. السعر النهائي مع الشحن بيتأكد قبل التحصيل، ولو القطعة مش متوفرة بنبلغك ونرجّع المبلغ كامل.</span><span class="i-en ">Pay by PayPal. The final price including shipping is confirmed before any charge; if a part is unavailable we tell you and refund in full.</span></p>
       <button class="btn btn-ghost btn-block" id="quoteBtn" type="button"><span class="i-ar ">جهّز ملخص الطلب</span><span class="i-en ">Prepare order summary</span></button>
-      <p class="tiny"><span class="i-ar ">الملخص بيتجهز على جهازك لحد ما نفتح قناة الطلب.</span><span class="i-en ">The summary is prepared on your device until ordering opens.</span></p>
+      <p class="tiny"><span class="i-ar ">الملخص بيتجهز على جهازك كنسخة احتياطية لو الدفع مش متاح.</span><span class="i-en ">The summary is prepared on your device as a backup while payment is unavailable.</span></p>
     </div>
     <div class="quote-out" id="quoteOut" hidden>
       <h3><span class="i-ar ">ملخص الطلب</span><span class="i-en ">Order summary</span></h3>
@@ -106,6 +104,7 @@
     <span><span class="i-ar ">الأسعار بالدولار وتتحول لعملتك بسعر اليوم.</span><span class="i-en ">Prices are in USD and convert to your currency at today's rate.</span></span>
   </div>
 </footer>
+<script src="assets/config.js"></script>
 <script src="assets/products.js"></script>
 <script src="assets/app.js"></script>
 </body>

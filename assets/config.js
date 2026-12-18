@@ -1,0 +1,20 @@
+/* Mihmal store settings — the only file to edit when the live PayPal account is ready. */
+window.MIHMAL_CONFIG = {
+  /* Put the live PayPal REST app Client ID here. "sb" is the public PayPal sandbox
+     client id: buttons render and the sandbox checkout opens, no live money moves. */
+  paypalClientId: "sb",
+
+  /* Currency sent to PayPal. Store prices are USD; the on-site currency switch is display only. */
+  paypalCurrency: "USD",
+
+  /* Store mailbox that should receive a copy of every order (created with the store domain).
+     Leave empty until the store mailbox exists; the confirmation page still shows the reference. */
+  storeEmail: "",
+
+  /* Optional POST endpoint that receives the order record as JSON (form service or Worker).
+     Leave empty to keep orders on the buyer's device only. */
+  orderWebhookUrl: "",
+
+  /* Shown on the checkout page above the buttons. */
+  mode: "sandbox"
+};

@@ -373,6 +373,160 @@
     document.getElementById("contactMsg").textContent = t("اتنسخ", "Copied");
   });
 
+  /* ---------- PayPal Smart Buttons ---------- */
+  function cfg() { return window.MIHMAL_CONFIG || {}; }
+  function payStatus(msg) { var el = document.getElementById("payStatus"); if (el) el.textContent = msg || ""; }
+  function formReady() {
+    var f = document.getElementById("orderForm"); if (!f) return false;
+    var need = ["name", "email", "country", "city", "address"], ok = true;
+    need.forEach(function (n) {
+      var el = f.elements[n]; if (!el) return;
+      if (!String(el.value || "").trim()) { el.classList.add("bad"); ok = false; }
+      else el.classList.remove("bad");
+    });
+    if (!ok) payStatus(t("كمّل بيانات التوصيل الأول.", "Fill in the delivery details first."));
+    return ok;
+  }
+  function cartTotal() {
+    return getCart().reduce(function (a, l) { var p = find(l.sku); return a + (p ? p.price * l.qty : 0); }, 0);
+  }
+  function orderPayload() {
+    var c = getCart().filter(function (l) { return find(l.sku); });
+    if (!c.length) return null;
+    var cur = cfg().paypalCurrency || "USD";
+    var total = 0, items = c.map(function (l) {
+      var p = find(l.sku);
+      total += p.price * l.qty;
+      return {
+        name: p.sku, sku: p.sku, quantity: String(l.qty),
+        unit_amount: { currency_code: cur, value: p.price.toFixed(2) },
+        category: "PHYSICAL_GOODS"
+      };
+    });
+    total = Math.round(total * 100) / 100;
+    return {
+      description: "Mihmal order",
+      amount: {
+        currency_code: cur, value: total.toFixed(2),
+        breakdown: { item_total: { currency_code: cur, value: total.toFixed(2) } }
+      },
+      items: items
+    };
+  }
+  function makeRef() {
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    var r = Math.floor(1000 + Math.random() * 9000);
+    return "MHM-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + r;
+  }
+  function recordOrder(details, ref) {
+    var rec = {
+      ref: ref,
+      date: new Date().toISOString(),
+      currency: (details.purchase_units && details.purchase_units[0] && details.purchase_units[0].amount.currency_code) || cfg().paypalCurrency || "USD",
+      total: (details.purchase_units && details.purchase_units[0] && details.purchase_units[0].amount.value) || cartTotal().toFixed(2),
+      paypalOrderId: details.id || "",
+      paypalStatus: details.status || "",
+      payerEmail: (details.payer && details.payer.email_address) || "",
+      payerName: (details.payer && details.payer.name && (details.payer.name.given_name || "")) || "",
+      items: getCart().map(function (l) {
+        var p = find(l.sku);
+        return { sku: l.sku, qty: l.qty, price: p ? p.price : 0, name: p ? (lang === "ar" ? p.ar : p.en) : "" };
+      })
+    };
+    try {
+      localStorage.setItem("mihmal_last_order", JSON.stringify(rec));
+      var all = JSON.parse(localStorage.getItem("mihmal_orders") || "[]");
+      all.push(rec); localStorage.setItem("mihmal_orders", JSON.stringify(all));
+    } catch (e) {}
+    var hook = cfg().orderWebhookUrl;
+    if (hook) {
+      try {
+        fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rec) });
+      } catch (e) {}
+    }
+    setCart([]);
+    return rec;
+  }
+  function loadPayPal(cb) {
+    if (window.paypal) return cb();
+    var c = cfg();
+    var s = document.createElement("script");
+    s.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(c.paypalClientId) +
+      "&currency=" + encodeURIComponent(c.paypalCurrency || "USD") +
+      "&intent=capture&components=buttons";
+    s.onload = cb;
+    s.onerror = function () { payStatus(t("تعذر تحميل PayPal. استخدم «جهّز ملخص الطلب».", "Could not load PayPal. Use the order summary instead.")); };
+    document.head.appendChild(s);
+  }
+  function renderPayPal() {
+    var slot = document.getElementById("paypalButtons"); if (!slot) return;
+    var c = cfg(), mode = document.getElementById("payMode");
+    if (mode) mode.textContent = c.mode === "sandbox"
+      ? t("وضع تجريبي: الأزرار شغالة للتجربة ومفيش فلوس بتتحرك.", "Sandbox mode: buttons work for testing and no real money moves.")
+      : t("الدفع الآمن عبر PayPal.", "Secure payment with PayPal.");
+    if (!c.paypalClientId) {
+      slot.innerHTML = '<p class="muted">' + t("الدفع هيتفتح قريباً.", "Payments open soon.") + "</p>";
+      return;
+    }
+    loadPayPal(function () {
+      if (!window.paypal) return;
+      if (!getCart().length) {
+        slot.innerHTML = '<p class="muted">' + t("السلة فاضية.", "Your cart is empty.") + "</p>";
+        return;
+      }
+      window.paypal.Buttons({
+        style: { shape: "rect", color: "gold", layout: "vertical", label: "paypal", height: 44 },
+        onClick: function (data, actions) {
+          if (!getCart().length) { payStatus(t("السلة فاضية.", "Your cart is empty.")); return actions.reject(); }
+          if (!formReady()) return actions.reject();
+          payStatus("");
+          return actions.resolve();
+        },
+        createOrder: function (data, actions) {
+          var payload = orderPayload();
+          if (!payload) return actions.reject();
+          return actions.order.create({ purchase_units: [payload] });
+        },
+        onApprove: function (data, actions) {
+          payStatus(t("بنأكد الدفع…", "Confirming payment…"));
+          return actions.order.capture().then(function (details) {
+            var rec = recordOrder(details, makeRef());
+            window.location.href = "confirmation.html?ref=" + encodeURIComponent(rec.ref);
+          }).catch(function () {
+            payStatus(t("تم الدفع بس التسجيل وقع. ابعتلنا رقم العملية من PayPal.", "Payment went through but the record failed. Send us the PayPal transaction id."));
+          });
+        },
+        onCancel: function () { payStatus(t("الدفع اتلغى. السلة زي ما هي.", "Payment cancelled. Your cart is unchanged.")); },
+        onError: function () { payStatus(t("حصل خطأ في الدفع. جرّب تاني أو استخدم «جهّز ملخص الطلب».", "Payment error. Try again or use the order summary.")); }
+      }).render("#paypalButtons");
+    });
+  }
+  function renderConfirm() {
+    var box = document.getElementById("confirmBox"); if (!box) return;
+    var ref = new URLSearchParams(location.search).get("ref") || "";
+    var rec = null;
+    try { rec = JSON.parse(localStorage.getItem("mihmal_last_order") || "null"); } catch (e) {}
+    var line = document.getElementById("confirmLine");
+    if (!rec) {
+      if (line) line.textContent = t("مفيش طلب محفوظ على هذا الجهاز.", "No order is saved on this device.");
+      box.innerHTML = '<p class="muted">' + t("لو دفعت من جهاز تاني، ابعتلنا رقم العملية من PayPal.", "If you paid on another device, send us the PayPal transaction id.") + "</p>";
+      return;
+    }
+    if (line) line.textContent = t("رقم الطلب: ", "Order reference: ") + (ref || rec.ref);
+    var rows = (rec.items || []).map(function (it) {
+      return '<tr><td dir="ltr">' + it.sku + '</td><td>' + it.qty + '</td><td>' + money(it.price * it.qty) + "</td></tr>";
+    }).join("");
+    box.innerHTML =
+      '<table class="specs"><tr><th>' + t("المرجع", "Reference") + '</th><td dir="ltr">' + rec.ref + "</td></tr>" +
+      '<tr><th>' + t("التاريخ", "Date") + "</th><td><span dir=\"ltr\">" + new Date(rec.date).toLocaleString("en-GB") + "</span></td></tr>" +
+      '<tr><th>' + t("الإجمالي المدفوع", "Total paid") + "</th><td>" + rec.currency + " " + rec.total + "</td></tr>" +
+      '<tr><th>' + t("عملية PayPal", "PayPal transaction") + '</th><td dir="ltr">' + (rec.paypalOrderId || "-") + "</td></tr>" +
+      (rec.payerEmail ? '<tr><th>' + t("إيميل الدفع", "Payment email") + '</th><td dir="ltr">' + rec.payerEmail + "</td></tr>" : "") +
+      "</table>" +
+      '<table class="specs"><tr><th>' + t("القطعة", "Part") + "</th><th>" + t("الكمية", "Qty") + "</th><th>" + t("الإجمالي", "Total") + "</th></tr>" + rows + "</table>";
+  }
+
   function renderPage() {
     buildCurSel();
     fillIcons();
@@ -380,7 +534,8 @@
     var page = document.body.getAttribute("data-page");
     if (page === "catalog") renderCatalog();
     if (page === "product") renderProduct();
-    if (page === "cart") renderCart();
+    if (page === "cart") { renderCart(); renderPayPal(); }
+    if (page === "confirm") renderConfirm();
     paintCount();
   }
 

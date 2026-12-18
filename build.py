@@ -109,6 +109,7 @@ FOOT = f'''</main>
     <span>{T("الأسعار بالدولار وتتحول لعملتك بسعر اليوم.","Prices are in USD and convert to your currency at today's rate.")}</span>
   </div>
 </footer>
+<script src="assets/config.js"></script>
 <script src="assets/products.js"></script>
 <script src="assets/app.js"></script>
 </body>
@@ -298,14 +299,12 @@ cartp += f'''
     <div class="sum-row total"><span>{T("الإجمالي","Total")}</span><b id="grandTotal">$0.00</b></div>
     <div class="pay-box">
       <h3>{T("الدفع","Payment")}</h3>
-      <p class="muted">{T("الدفع هيتفتح قريباً. الطلب بيتم تسجيله الآن وبنأكد المخزون قبل أي تحصيل.","Payments open soon. Orders are recorded now and stock is confirmed before any charge.")}</p>
-      <div class="pay-opts">
-        <label class="pay-opt disabled"><input type="radio" name="pay" disabled> PayPal</label>
-        <label class="pay-opt disabled"><input type="radio" name="pay" disabled> {T("بطاقة بنكية","Bank card")}</label>
-      </div>
-      <button class="btn btn-block" id="placeBtn" type="button" disabled>{T("إتمام الطلب","Place order")}</button>
+      <p class="pay-mode" id="payMode"></p>
+      <div id="paypalButtons" class="paypal-slot"></div>
+      <p class="tiny" id="payStatus"></p>
+      <p class="tiny">{T("الدفع عبر PayPal. السعر النهائي مع الشحن بيتأكد قبل التحصيل، ولو القطعة مش متوفرة بنبلغك ونرجّع المبلغ كامل.","Pay by PayPal. The final price including shipping is confirmed before any charge; if a part is unavailable we tell you and refund in full.")}</p>
       <button class="btn btn-ghost btn-block" id="quoteBtn" type="button">{T("جهّز ملخص الطلب","Prepare order summary")}</button>
-      <p class="tiny">{T("الملخص بيتجهز على جهازك لحد ما نفتح قناة الطلب.","The summary is prepared on your device until ordering opens.")}</p>
+      <p class="tiny">{T("الملخص بيتجهز على جهازك كنسخة احتياطية لو الدفع مش متاح.","The summary is prepared on your device as a backup while payment is unavailable.")}</p>
     </div>
     <div class="quote-out" id="quoteOut" hidden>
       <h3>{T("ملخص الطلب","Order summary")}</h3>
@@ -407,6 +406,21 @@ con += f'''
 '''
 con += FOOT
 open(OUT+"/contact.html","w",encoding="utf-8").write(con)
+
+
+# ---------- confirmation ----------
+confp = head("تأكيد الطلب — مِحمل","Order confirmation — Mihmal","تفاصيل طلبك ورقمه المرجعي.","Your order details and reference number.","confirm")
+confp += f'''
+<section class="wrap prose" id="confirmWrap">
+  <h1>{T("تم استلام طلبك","Your order is in")}</h1>
+  <p class="lead" id="confirmLine"></p>
+  <div class="confirm-box" id="confirmBox"></div>
+  <p class="muted">{T("مفيش فلوس بتتخصم قبل ما نأكد المخزون والسعر النهائي مع الشحن. لو القطعة مش متوفرة بنبلغك ونرجّع المبلغ كامل.","No money is charged before we confirm stock and the final price with shipping. If a part is unavailable we tell you and refund in full.")}</p>
+  <p><a class="btn" href="catalog.html">{T("رجوع للكتالوج","Back to the catalogue")}</a></p>
+</section>
+'''
+confp += FOOT
+open(OUT+"/confirmation.html","w",encoding="utf-8").write(confp)
 
 # ---------- 404 ----------
 nf = head("الصفحة غير موجودة — مِحمل","Not found — Mihmal","الصفحة غير موجودة.","Page not found.","404")

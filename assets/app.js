@@ -2,7 +2,7 @@
   var P = window.MIHMAL_PRODUCTS || [];
   var RATES = window.MIHMAL_RATES || { USD: 1 };
   var LANG_KEY = "mihmal_lang", CUR_KEY = "mihmal_cur", CART_KEY = "mihmal_cart";
-  var lang = localStorage.getItem(LANG_KEY) || "ar";
+  var lang = localStorage.getItem(LANG_KEY) || (document.documentElement.lang === "en" ? "en" : "ar");
   var cur = localStorage.getItem(CUR_KEY) || "USD";
 
   /* ---------- language ---------- */

@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://sitemap-3cg.pages.dev/sitemap.xml
